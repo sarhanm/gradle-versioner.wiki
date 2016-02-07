@@ -18,9 +18,8 @@ This allows you to:
 
 There are two plugins that can be applied to your project.  
 
-### com.sarhanm.versioner
-
-### com.sarhanm.version-resolver
+### [[com.sarhanm.versioner|Versioner]]
+### [[com.sarhanm.version-resolver||Version-Resolver]]
 
 
 ## Compatability
