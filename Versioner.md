@@ -22,6 +22,18 @@ versioner{
 NOTE: Because of [GRADLE-2407](https://issues.gradle.org/browse/GRADLE-2407) you cannot apply this plugin in any initializing scripts (scripts found in init.d).
 This is a common case for most companies. If this is something you need, please vote up the issue.
 
+### GitData
+
+The plugin adds an object [gitdata](https://github.com/sarhanm/gradle-versioner/blob/master/src/main/groovy/com/sarhanm/versioner/GitData.groovy) to your build that contains the metadata of the version. This can help in identifying which branch you are on or the current commit hash (amongst other things). 
+
+Example:
+
+```
+apply plugin: 'com.sarhanm.versioner'
+def branch = gitdata.branch
+println "The branch is ${branch}"
+```
+
 ### Scheme
 
 The version scheme:
