@@ -11,6 +11,13 @@ You'll need to add the plugin to your buildscript dependencies. [Follow these in
 
 There are many options to configuring the project version. Look at [com.sarhanm.versioner.VersionerOptions](https://github.com/sarhanm/gradle-versioner/blob/master/src/main/groovy/com/sarhanm/versioner/VersionerOptions.groovy) for a complete list of options.
 
+Example:
+```
+apply plugin: 'com.sarhanm.versioner'
+versioner{
+  omitBranchMetadata=true
+}
+```
 
 NOTE: Because of [GRADLE-2407](https://issues.gradle.org/browse/GRADLE-2407) you cannot apply this plugin in any initializing scripts (scripts found in init.d).
 This is a common case for most companies. If this is something you need, please vote up the issue.
