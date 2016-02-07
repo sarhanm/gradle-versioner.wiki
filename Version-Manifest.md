@@ -1,5 +1,3 @@
-### This feature is a work in progress. 
-
 Some companies keep a manifest of all the dependencies in use and the version numbers of those dependencies. This feature is very similar to maven's dependencyManagement.
 
 Simply define a yaml file that contains all the dependencies and their versions. The yaml file MUST contain
