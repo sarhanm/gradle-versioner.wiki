@@ -1,5 +1,3 @@
-# Versioner
-
 ## Usage:
 
 ```
