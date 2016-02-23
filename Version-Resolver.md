@@ -14,7 +14,7 @@ dependencies{
 
 Each dynamic version or range is bound to a branch and cannot span branches, since there is no inherit ordering among branches.
  
-Version ranges are your typica ranges. '[' and ']' mean inclusive and '(' and ')' mean exclusive. 
+Version ranges are your typical ranges. `[` and `]` mean inclusive and `(` and `)` mean exclusive. 
 
 Most users will just use the dynamic ranges. 
 
@@ -33,10 +33,10 @@ Here are some examples to help explain how they work
         compile 'com.sarhanm:my-project-d:1.3.n.feature-my-fix+        
     }  
     
-Dynamic versions require at least the first three digits or 'n' (which means any number) and the branch. 
+Dynamic versions require at least the first three digits or `n` (which means any number) and the branch. 
 
-1.2.n.master+ means any version greater than 1.2 from the master branch.
+`1.2.n.master+` means any version greater than `1.2` from the `master` branch.
 
-1.n.n.feature-foobar+ means any version greather than 1 from the feature/foobar branch
+`1.n.n.feature-foobar+` means any version greater than `1` from the `feature/foobar` branch
 
-You can review the [unit test](../src/test/groovy/com/sarhanm/resolver/VersionDynamicTest.groovy) to get a better idea of what constitutes a valid dynamic version
+You can review the [unit test](https://github.com/sarhanm/gradle-versioner/tree/master/src/test/groovy/com/sarhanm/resolver/VersionDynamicTest.groovy) to get a better idea of what constitutes a valid dynamic version
