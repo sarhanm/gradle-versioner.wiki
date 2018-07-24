@@ -19,12 +19,9 @@ versioner{
 }
 ```
 
-NOTE: Because of [GRADLE-2407](https://issues.gradle.org/browse/GRADLE-2407) you cannot apply this plugin in any initializing scripts (scripts found in init.d).
-This is a common case for most companies. If this is something you need, please vote up the issue.
-
 ### GitData
 
-The plugin adds an object [gitdata](https://github.com/sarhanm/gradle-versioner/blob/master/src/main/groovy/com/sarhanm/versioner/GitData.groovy) to your build that contains the metadata of the version. This can help in identifying which branch you are on or the current commit hash (amongst other things). 
+The plugin adds an object [gitdata](https://github.com/sarhanm/gradle-versioner/blob/master/src/main/groovy/com/sarhanm/versioner/GitData.groovy) to your build that contains the metadata of the version. This can help in identifying which branch you are on or the current commit hash, amongst other things.
 
 Example:
 
@@ -40,30 +37,39 @@ The version scheme:
 
 #### For branch named `master`, `release/.*` or `hotfix/.*`
 
-    {major}.{minor}.{#-of-commits-from-tag}.{hotfix-number}.{branch-name}.{short-commit-hash}
- 
+```
+{major}.{minor}.{#-of-commits-from-tag}[.{hotfix-number}].{branch-name}.{short-commit-hash}
+```
 #### All other branches
 
-    0.0.{#-of-commits-from-beginning-of-time}.{hotfix-number}.{branch-name}.{short-commit-hash}
+```
+0.0.{#-of-commits-from-beginning-of-time}.{hotfix-number}.{branch-name}.{short-commit-hash}
+```
 
-NOTE: in this case, we namespace out the version string and prepend with 0.0. More on this and how to configure it below. 
+NOTE: in this case, we name space out the version string and prepend with 0.0. More on this and how to configure it below. 
 
 #### Snapshot versions for branches named `master`, `release/.*` and `hotfix/.*`
-    
-    {major}.{minor}.{branch-name}-SNAPSHOT
+
+```
+{major}.{minor}.{branch-name}-SNAPSHOT
+```
 
 #### Snapshot versions for all other branches
 
-    0.0.{branch-name}-SNAPSHOT    
+```
+0.0.{branch-name}-SNAPSHOT
+```
 
 ### {major}.{minor}:
 
 The major and minor parts of the version are derived from the newest git tag that starts with a 'v'. 
  
 Example tags:
-    
-    v1.0
-    v2.3
+
+```
+v1.0
+v2.3
+```
 
 This value will be used only for branch names `master`, `hotfix/.*` and `release/.*`. 
 
@@ -85,7 +91,7 @@ This is the number of commits in the current branch that do not yet exist in the
 
 This is configurable via [com.sarhanm.versioner.VersionerOptions:commonHotfixBranch](https://github.com/sarhanm/gradle-versioner/blob/master/src/main/groovy/com/sarhanm/versioner/VersionerOptions.groovy)
 
-This number ONLY exists if the branch name contains the word `hotfix`
+This value ONLY exists if the branch name contains the word `hotfix`
 
 ### {branch-name}:
 
@@ -95,8 +101,10 @@ Branch name is cleansed to remove `origin/` and `remote/` and converts `/` and `
 
 On build boxes, the branch name is derived from environment variables.
 
-    Jenkins --> $GIT_BRANCH
-    Travis --> $TRAVIS_BRANCH
+```
+Jenkins --> $GIT_BRANCH
+Travis --> $TRAVIS_BRANCH
+```
 
 For other build systems, you'll need to configure the env key that contains the branchName. Use the [com.sarhanm.versioner.VersionerOptions:branchEnvName](https://github.com/sarhanm/gradle-versioner/blob/master/src/main/groovy/com/sarhanm/versioner/VersionerOptions.groovy)
 
@@ -111,7 +119,7 @@ For any shallow clone of the repo:
 
 1. {#-of-commits-from-beginning-of-time} will be based on the depth of your clone. Therefore the value is always wrong in a shallow clone.
 
-1. {#-of-commits-from-tag} will only work if the clone is deep enough to retrieve the latest tag. Otherwise the {#-of-commits-from-beginning-of-time} is used   
+1. {#-of-commits-from-tag} will only work if the clone is deep enough to retrieve the latest tag. Otherwise the {#-of-commits-from-beginning-of-time} is useds
 
 Travis CI has a default git depth of 50. Make sure to set your depth based on the above information
 
