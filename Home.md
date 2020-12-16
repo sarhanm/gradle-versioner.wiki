@@ -31,6 +31,7 @@ There are two plugins that can be applied to your project.
 | < 2.2.1        | 1.0.58.master.5666bb7        |
 | 2.2.1 - 2.3    | 2.0+                         |
 | >= 2.4         | 2.1+                         |
+| >=4.0          | 5.0+                         |
 
 
 ## How to Install
